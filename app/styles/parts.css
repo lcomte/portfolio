@@ -1,0 +1,450 @@
+/* Ce que partagent les pages : images de projet, portrait, parcours, lignes de texte, questions. */
+
+/* ---------- Haut des pages intérieures ---------- */
+
+.lead {
+  max-width: 36em;
+  font-size: clamp(1.15rem, 1.8vw, 1.6rem);
+  line-height: 1.45;
+}
+
+.page h1 {
+  margin-top: clamp(10px, 1.6vw, 24px);
+}
+
+.page .lead {
+  margin-top: clamp(18px, 2.4vw, 34px);
+}
+
+.crumbs {
+  padding-top: 18px;
+  color: var(--slate);
+}
+
+.crumbs a {
+  display: inline-block;
+  padding-block: 8px;
+}
+
+.crumbs span {
+  margin-inline: 8px;
+}
+
+.body {
+  padding-block: clamp(56px, 7vw, 108px);
+}
+
+.row {
+  display: grid;
+  grid-template-columns: 4fr 8fr;
+  gap: 16px var(--gap);
+  padding-block: 26px 64px;
+  border-top: var(--rule);
+}
+
+.body > .row:last-child {
+  padding-bottom: 0;
+}
+
+.row h2 {
+  font: clamp(1.5rem, 2.3vw, 2.1rem) / 1.08 var(--title);
+  font-variation-settings:
+    'wdth' 110,
+    'wght' 780;
+  letter-spacing: -0.015em;
+  text-wrap: balance;
+}
+
+.row > div > p,
+.row > div > :is(ul, ol:not(.career)) {
+  max-width: 56ch;
+  font-size: clamp(1.0625rem, 1.5vw, 1.3125rem);
+}
+
+.row > div > p + p {
+  margin-top: 1em;
+}
+
+.row > div > p a {
+  font-weight: 700;
+}
+
+.row > div > ul li {
+  position: relative;
+  padding-left: 30px;
+}
+
+.row > div > ul li + li {
+  margin-top: 0.8em;
+}
+
+.row > div > ul li::before {
+  content: '';
+  position: absolute;
+  left: 2px;
+  top: 0.32em;
+  width: 5px;
+  height: 0.95em;
+  background: var(--ink);
+}
+
+.row cite {
+  font-style: normal;
+}
+
+.row .venue {
+  display: block;
+  margin-top: 8px;
+  font-size: 1.0625rem;
+  color: var(--slate);
+}
+
+@media (max-width: 60em) {
+  .row {
+    grid-template-columns: minmax(0, 1fr);
+    padding-block: 22px 44px;
+  }
+}
+
+/* Des étapes numérotées. */
+.row > div > ol:not(.career) {
+  counter-reset: step;
+}
+
+.row > div > ol:not(.career) li {
+  counter-increment: step;
+  display: grid;
+  grid-template-columns: 2.4rem 1fr;
+  padding-block: 14px;
+  border-top: 1px solid var(--mark);
+}
+
+.row > div > ol:not(.career) li:first-child {
+  padding-top: 0;
+  border-top: 0;
+}
+
+.row > div > ol:not(.career) li::before {
+  content: counter(step);
+  font-weight: 700;
+}
+
+.row .facts {
+  margin-top: 32px;
+}
+
+.row .facts + p {
+  margin-top: 26px;
+}
+
+/* ---------- L'image d'un projet ---------- */
+
+.shot :is(img, video) {
+  width: 100%;
+  height: auto;
+  border: 2px solid var(--ink);
+  background: var(--ink);
+}
+
+.shot figcaption {
+  margin-top: 12px;
+  font-size: 0.9375rem;
+  color: var(--slate);
+}
+
+.page .wrap > .shot {
+  margin-top: clamp(28px, 4vw, 56px);
+}
+
+/* ---------- La liste des projets ---------- */
+
+.worklist {
+  margin-top: clamp(32px, 4vw, 60px);
+}
+
+.worklist > li {
+  position: relative;
+  display: grid;
+  grid-template-columns: 8fr 4fr;
+  gap: clamp(20px, 2.4vw, 36px) var(--gap);
+  padding-block: 26px clamp(72px, 8vw, 124px);
+  border-top: var(--rule);
+}
+
+.worklist .name {
+  grid-column: 1 / -1;
+  display: flex;
+  flex-wrap: wrap;
+  align-items: baseline;
+  justify-content: space-between;
+  gap: 8px var(--gap);
+}
+
+.worklist .name .title {
+  --size: clamp(1.6rem, 3.5vw, 3.4rem);
+}
+
+.worklist .name p {
+  font-weight: 700;
+}
+
+.worklist .title a,
+.next .title a {
+  text-decoration: none;
+}
+
+/* Le titre et l'image mènent à la page du projet. */
+.worklist .title a::after,
+.next .title a::after {
+  content: '';
+  position: absolute;
+  inset: 0;
+}
+
+@media (hover: hover) {
+  .worklist > li:hover .title a,
+  .next:hover .title a {
+    text-decoration: underline;
+    text-decoration-thickness: 4px;
+    text-underline-offset: 0.14em;
+  }
+}
+
+.about-work .text {
+  font-size: 1.1875rem;
+}
+
+.about-work dl {
+  margin-top: 26px;
+}
+
+.about-work dl > div {
+  padding-block: 12px;
+  border-top: 1px solid var(--mark);
+}
+
+.about-work .more {
+  position: relative;
+  margin-top: 8px;
+}
+
+@media (max-width: 60em) {
+  .worklist > li {
+    grid-template-columns: minmax(0, 1fr);
+    padding-block: 18px 64px;
+  }
+
+  .about-work .text {
+    font-size: 1.0625rem;
+  }
+}
+
+/* ---------- Le texte et le portrait ---------- */
+
+.who {
+  display: grid;
+  grid-template-columns: 7fr 5fr;
+  gap: 0 var(--gap);
+  align-items: end;
+  border-bottom: var(--rule);
+}
+
+.portrait img {
+  width: 100%;
+  max-width: 560px;
+  height: auto;
+  margin-inline: auto;
+}
+
+.intro {
+  align-self: center;
+  padding-block: clamp(26px, 3.4vw, 52px);
+}
+
+.intro > p {
+  max-width: 40em;
+  font-size: clamp(1.0625rem, 1.45vw, 1.3125rem);
+}
+
+.intro > p + p {
+  margin-top: 1em;
+}
+
+@media (max-width: 60em) {
+  .who {
+    grid-template-columns: minmax(0, 1fr);
+  }
+
+  .portrait img {
+    max-width: 380px;
+  }
+}
+
+/* ---------- Le parcours ---------- */
+
+.career li,
+.also li {
+  display: grid;
+  grid-template-columns: 10rem 5fr 7fr;
+  gap: 4px 28px;
+  padding-block: 18px;
+  border-top: 1px solid var(--mark);
+}
+
+.row .career li:first-child {
+  padding-top: 0;
+  border-top: 0;
+}
+
+.when {
+  font-variant-numeric: tabular-nums;
+}
+
+.where strong {
+  display: block;
+  font: 1.3rem/1.2 var(--title);
+  font-variation-settings:
+    'wdth' 108,
+    'wght' 760;
+}
+
+@media (max-width: 43.7em) {
+  .career li,
+  .also li {
+    grid-template-columns: minmax(0, 1fr);
+  }
+}
+
+/* ---------- Un projet, en bas de page ---------- */
+
+.next {
+  position: relative;
+  display: grid;
+  grid-template-columns: 5fr 7fr;
+  gap: 24px var(--gap);
+  padding-bottom: clamp(72px, 9vw, 136px);
+}
+
+.next::before {
+  content: '';
+  grid-column: 1 / -1;
+  border-top: var(--rule);
+}
+
+.next .title {
+  --size: clamp(1.7rem, 3.3vw, 3.2rem);
+  margin-block: 14px 16px;
+}
+
+@media (max-width: 60em) {
+  .next {
+    grid-template-columns: minmax(0, 1fr);
+  }
+}
+
+/* ---------- Page de service : ce que l'on reçoit ---------- */
+
+.promise {
+  padding-block: clamp(56px, 7vw, 108px);
+  background: var(--ink);
+  color: var(--silence);
+}
+
+.promise ul {
+  display: grid;
+  grid-template-columns: repeat(3, 1fr);
+  gap: 36px var(--gap);
+  margin-top: clamp(32px, 4vw, 60px);
+}
+
+.promise li {
+  padding-top: 18px;
+  border-top: 2px solid var(--mark);
+  font-size: 1.1875rem;
+}
+
+@media (max-width: 60em) {
+  .promise ul {
+    grid-template-columns: minmax(0, 1fr);
+    gap: 20px;
+  }
+}
+
+/* Texte très agrandi sur un téléphone. */
+@media (max-width: 20em) {
+  .facts > div {
+    grid-template-columns: minmax(0, 1fr);
+    gap: 0;
+  }
+}
+
+.body.flush {
+  padding-top: 0;
+}
+
+.body.flush > .row:first-child {
+  border-top: 0;
+}
+
+/* ---------- Questions ---------- */
+
+.questions {
+  display: grid;
+  grid-template-columns: 4fr 8fr;
+  gap: var(--gap);
+  padding-block: var(--section);
+}
+
+.questions details {
+  border-top: var(--rule);
+}
+
+.questions summary {
+  display: grid;
+  grid-template-columns: 1fr 26px;
+  gap: 24px;
+  align-items: center;
+  padding-block: 20px;
+  font: 1.45rem/1.2 var(--title);
+  font-variation-settings:
+    'wdth' 100,
+    'wght' 700;
+  cursor: pointer;
+  list-style: none;
+}
+
+.questions summary::-webkit-details-marker {
+  display: none;
+}
+
+/* Un trait debout ; il se couche quand la réponse s'ouvre. */
+.questions summary::after {
+  content: '';
+  width: 6px;
+  height: 26px;
+  margin-inline: auto;
+  background: var(--ink);
+  transition: transform 0.2s ease-out;
+}
+
+.questions details[open] summary::after {
+  transform: rotate(90deg);
+}
+
+.questions details p {
+  max-width: 58ch;
+  padding-bottom: 28px;
+}
+
+@media (max-width: 60em) {
+  .questions {
+    grid-template-columns: minmax(0, 1fr);
+  }
+}
+
+@media (max-width: 43.7em) {
+  .questions summary {
+    font-size: 1.25rem;
+    padding-block: 16px;
+  }
+}

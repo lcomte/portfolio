@@ -1,0 +1,660 @@
+/* Les seuils sont en em : ils suivent aussi la taille de texte choisie dans le navigateur. */
+
+/* --signal (carmin) ne sert qu'au contact : les boutons de réservation et le mur final. */
+
+:root {
+  --silence: #c4d8e2;
+  --ink: #0b1420;
+  --slate: #36505f;
+  --mark: #5c7c8e;
+  --signal: #c70040;
+  --white: #fff;
+  /* Texte discret sur fond encre : 9 pour 1. */
+  --mist: #9dbbc9;
+
+  --pad: 48px;
+  --header: 72px;
+  --rule: 2px solid currentColor;
+  --gap: 48px;
+  --section: 168px;
+
+  --title: var(--font-title), 'Arial Black', sans-serif;
+  --text: var(--font-text), Verdana, sans-serif;
+}
+
+@media (max-width: 68.75em) {
+  :root {
+    --pad: 32px;
+    --gap: 32px;
+    --section: 128px;
+  }
+}
+
+@media (max-width: 43.7em) {
+  :root {
+    --pad: 16px;
+    --header: 60px;
+    --gap: 20px;
+    --section: 96px;
+  }
+}
+
+@view-transition {
+  navigation: auto;
+}
+
+::view-transition-old(root),
+::view-transition-new(root) {
+  animation-duration: 0.18s;
+}
+
+*,
+*::before,
+*::after {
+  box-sizing: border-box;
+}
+
+html {
+  background: var(--silence);
+  color: var(--ink);
+  scroll-padding-top: calc(var(--header) + 28px);
+  -webkit-text-size-adjust: 100%;
+  text-size-adjust: 100%;
+}
+
+@media (prefers-reduced-motion: no-preference) {
+  html {
+    scroll-behavior: smooth;
+  }
+}
+
+body {
+  margin: 0;
+  font: 400 1.0625rem/1.55 var(--text);
+  overflow-wrap: break-word;
+  -webkit-font-smoothing: antialiased;
+}
+
+@media (max-width: 43.7em) {
+  body {
+    font-size: 1rem;
+  }
+}
+
+h1,
+h2,
+h3,
+h4,
+p,
+ul,
+ol,
+dl,
+dd,
+figure {
+  margin: 0;
+  padding: 0;
+}
+
+ul,
+ol {
+  list-style: none;
+}
+
+p,
+li {
+  text-wrap: pretty;
+}
+
+main,
+.wall {
+  overflow-x: clip;
+}
+
+img,
+svg,
+video,
+iframe {
+  display: block;
+  max-width: 100%;
+}
+
+a {
+  color: inherit;
+  text-decoration-thickness: 1px;
+  text-underline-offset: 0.28em;
+}
+
+@media (hover: hover) {
+  a:hover {
+    text-decoration-thickness: 3px;
+  }
+}
+
+button {
+  font: inherit;
+  color: inherit;
+  background: none;
+  border: 0;
+  border-radius: 0;
+  padding: 0;
+  cursor: pointer;
+}
+
+:focus-visible {
+  outline: 3px solid currentColor;
+  outline-offset: 4px;
+}
+
+::selection {
+  background: var(--ink);
+  color: var(--silence);
+}
+
+.wrap {
+  width: 100%;
+  max-width: 1680px;
+  margin-inline: auto;
+  padding-inline: var(--pad);
+}
+
+.sr {
+  position: absolute;
+  width: 1px;
+  height: 1px;
+  overflow: hidden;
+  clip-path: inset(50%);
+  white-space: nowrap;
+}
+
+.skip {
+  position: fixed;
+  z-index: 20;
+  top: 0;
+  left: var(--pad);
+  padding: 14px 20px;
+  background: var(--ink);
+  color: var(--silence);
+  font-weight: 700;
+  transform: translateY(-110%);
+}
+
+.skip:focus {
+  transform: none;
+  outline-offset: -6px;
+}
+
+/* ---------- Titres et étiquettes ---------- */
+
+/* Un seul style de titre : large et gras. Seule la taille change. */
+.title {
+  font: 400 var(--size, 1.5rem) / 1.02 var(--title);
+  font-variation-settings:
+    'wdth' 114,
+    'wght' 820;
+  letter-spacing: -0.02em;
+  text-wrap: balance;
+}
+
+h1.title {
+  --size: clamp(2.15rem, 6.3vw, 6.4rem);
+}
+
+h2.title {
+  --size: clamp(2.1rem, 5vw, 5rem);
+}
+
+dt,
+.label {
+  font-weight: 700;
+}
+
+.facts > div {
+  display: grid;
+  grid-template-columns: minmax(0, 7.4rem) minmax(0, 1fr);
+  gap: 16px;
+  padding-block: 9px;
+  border-top: 1px solid var(--mark);
+}
+
+.more {
+  display: inline-block;
+  padding-block: 8px;
+  font-weight: 700;
+}
+
+/* ---------- En-tête ---------- */
+
+.header {
+  position: sticky;
+  z-index: 10;
+  top: 0;
+  background: var(--silence);
+  view-transition-name: header;
+}
+
+/* Le filet n'apparaît que quand la page passe dessous. */
+.header::after {
+  content: '';
+  position: absolute;
+  inset: auto 0 0;
+  height: 2px;
+  background: var(--ink);
+}
+
+@supports (animation-timeline: scroll()) {
+  .header::after {
+    animation: filet linear both;
+    animation-timeline: scroll();
+    animation-range: 0 40px;
+  }
+}
+
+@keyframes filet {
+  from {
+    transform: scaleX(0);
+    transform-origin: left;
+  }
+}
+
+.header .wrap {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: 0 26px;
+  min-height: var(--header);
+}
+
+.header a {
+  text-decoration: none;
+  white-space: nowrap;
+}
+
+@media (hover: hover) {
+  .header a:not(.book):hover {
+    text-decoration: underline;
+    text-decoration-thickness: 2px;
+  }
+}
+
+.header .me {
+  font-weight: 700;
+  margin-right: auto;
+}
+
+.header .me span {
+  font-weight: 400;
+  color: var(--slate);
+  margin-left: 10px;
+}
+
+.header nav {
+  display: flex;
+  gap: 26px;
+}
+
+.header .mail {
+  display: flex;
+  align-items: baseline;
+  gap: 12px;
+}
+
+.header .mail a {
+  text-decoration: underline;
+  text-decoration-thickness: 1px;
+}
+
+.header :is(nav a, .mail a, .mail button, .lang, .me) {
+  padding-block: 12px;
+}
+
+@media (max-width: 77.5em) {
+  .header .me span {
+    display: none;
+  }
+}
+
+@media (max-width: 60em) {
+  .header .mail {
+    display: none;
+  }
+}
+
+@media (max-width: 43.7em) {
+  .header .wrap {
+    gap: 0 6px;
+  }
+
+  .header nav {
+    display: none;
+  }
+
+  .header .lang {
+    padding-inline: 12px;
+  }
+}
+
+/* ---------- Le contact ---------- */
+
+.book {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  min-height: 50px;
+  padding: 0 22px;
+  background: var(--signal);
+  color: var(--white);
+  font: 1.0625rem/1.1 var(--title);
+  font-variation-settings:
+    'wdth' 96,
+    'wght' 760;
+  letter-spacing: 0;
+  text-align: center;
+  text-decoration: none;
+  transition: box-shadow 0.16s ease-out;
+}
+
+.book:focus-visible {
+  outline-color: var(--ink);
+}
+
+@media (hover: hover) {
+  .book:hover {
+    box-shadow: 0 0 0 6px var(--signal);
+  }
+}
+
+@media (max-width: 43.7em) {
+  .header .book {
+    min-height: 44px;
+    padding: 0 14px;
+    font-size: 0.98rem;
+  }
+}
+
+.copy {
+  color: var(--slate);
+  text-decoration: underline;
+  text-decoration-thickness: 1px;
+  text-underline-offset: 0.28em;
+  white-space: nowrap;
+}
+
+/* « Copy » et « Copied » occupent la même place : rien ne bouge. */
+.copy > span {
+  display: inline-grid;
+}
+
+.copy > span > span {
+  grid-area: 1 / 1;
+  text-align: left;
+}
+
+.copy [data-off] {
+  visibility: hidden;
+}
+
+@media (hover: hover) {
+  .copy:hover {
+    color: inherit;
+    text-decoration-thickness: 2px;
+  }
+}
+
+@media (scripting: none) {
+  .copy {
+    display: none;
+  }
+}
+
+/* ---------- Mur de fin ---------- */
+
+.wall {
+  background: var(--signal);
+  color: var(--white);
+  padding-block: clamp(64px, 9vw, 132px) 0;
+}
+
+.wall ::selection {
+  background: var(--white);
+  color: var(--signal);
+}
+
+/* Son buste, posé sur le bord de l'agenda, comme assis derrière. */
+.calendar .portrait {
+  position: absolute;
+  right: 5%;
+  bottom: 100%;
+  width: clamp(230px, 22vw, 318px);
+  pointer-events: none;
+}
+
+.calendar .portrait img {
+  width: 100%;
+  max-width: none;
+  aspect-ratio: 1 / 1.02;
+  object-fit: cover;
+  object-position: top;
+}
+
+.wall h2 {
+  font: clamp(3.4rem, 9.6vw, 10.6rem) / 0.95 var(--title);
+  font-variation-settings:
+    'wdth' 122,
+    'wght' 850;
+  letter-spacing: -0.03em;
+}
+
+:lang(fr) .wall h2 {
+  font-size: clamp(2.8rem, 7.6vw, 8.6rem);
+}
+
+.wall .line {
+  font: 1.9rem/1.25 var(--title);
+  font-variation-settings:
+    'wdth' 92,
+    'wght' 620;
+  max-width: 30ch;
+  margin-bottom: 40px;
+  text-wrap: balance;
+}
+
+.talk {
+  display: grid;
+  grid-template-columns: 4fr 8fr;
+  gap: var(--gap);
+  margin-top: clamp(40px, 5vw, 76px);
+  align-items: start;
+}
+
+.talk .say > p {
+  font-size: 1.25rem;
+  max-width: 34ch;
+}
+
+.talk .direct {
+  margin-top: 40px;
+  padding-top: 26px;
+  border-top: var(--rule);
+}
+
+.talk .address {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: baseline;
+  gap: 4px 18px;
+  margin-top: 8px;
+}
+
+.talk .address a {
+  font: clamp(1.35rem, 2.1vw, 1.9rem) / 1.2 var(--title);
+  font-variation-settings:
+    'wdth' 88,
+    'wght' 640;
+}
+
+.address a {
+  min-width: 0;
+  overflow-wrap: anywhere;
+}
+
+.talk .copy {
+  color: inherit;
+  padding-block: 8px;
+}
+
+.talk .links {
+  display: flex;
+  gap: 28px;
+  margin-top: 22px;
+}
+
+.talk .links a {
+  padding-block: 8px;
+}
+
+.calendar {
+  position: relative;
+  background: var(--silence);
+  color: var(--ink);
+}
+
+.calendar .frame {
+  position: relative;
+  height: 540px;
+}
+
+.calendar .frame p {
+  position: absolute;
+  inset: 0;
+  display: grid;
+  place-content: center;
+  color: var(--slate);
+}
+
+.calendar iframe {
+  position: relative;
+  width: 100%;
+  height: 100%;
+  border: 0;
+  color-scheme: light;
+}
+
+.calendar .note {
+  display: flex;
+  flex-wrap: wrap;
+  justify-content: space-between;
+  gap: 6px 28px;
+  padding: 16px 20px;
+  border-top: var(--rule);
+  font-size: 0.9375rem;
+}
+
+.calendar .note a {
+  font-weight: 700;
+}
+
+/* En dessous de 768 px de large, l'agenda de Cal passe en version longue : il garde toute la ligne. */
+@media (max-width: 80.6em) {
+  .talk {
+    grid-template-columns: minmax(0, 1fr);
+  }
+}
+
+/* L'agenda passe dessous : le texte reste à gauche, le buste garde sa place à droite. */
+@media (min-width: 60.01em) and (max-width: 80.6em) {
+  .talk .say {
+    max-width: 56%;
+  }
+}
+
+@media (max-width: 60em) {
+  .calendar .portrait {
+    display: none;
+  }
+}
+
+@media (min-width: 43.75em) and (max-width: 60em) {
+  .talk .say {
+    display: grid;
+    grid-template-columns: 1fr 1fr;
+    gap: var(--gap);
+  }
+
+  .talk .direct {
+    margin-top: 0;
+    padding-top: 0;
+    border-top: 0;
+  }
+}
+
+/* Sans JavaScript, il reste le lien vers l'agenda. */
+@media (scripting: none) {
+  .calendar .frame {
+    display: none;
+  }
+}
+
+@media (max-width: 43.7em) {
+  .wall .line {
+    font-size: 1.5rem;
+    margin-bottom: 30px;
+  }
+
+  .talk .say > p {
+    font-size: 1.125rem;
+  }
+
+  /* Le calendrier va d'un bord à l'autre de l'écran : il a besoin de place. */
+  .calendar {
+    margin-inline: calc(var(--pad) * -1);
+  }
+
+  .calendar .frame {
+    height: 640px;
+  }
+}
+
+/* ---------- Pied de page ---------- */
+
+.footer {
+  display: flex;
+  flex-wrap: wrap;
+  justify-content: space-between;
+  gap: 10px 40px;
+  padding-block: 26px 34px;
+  font-size: 0.9375rem;
+}
+
+.wall .footer {
+  margin-top: clamp(56px, 7vw, 104px);
+  border-top: 2px solid var(--white);
+}
+
+.footer ul {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 4px 24px;
+}
+
+.footer li a {
+  display: inline-block;
+  padding-block: 4px;
+}
+
+@media (max-width: 43.7em) {
+  .footer li a {
+    padding-block: 10px;
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  *,
+  *::before,
+  *::after,
+  ::view-transition-group(*),
+  ::view-transition-old(*),
+  ::view-transition-new(*) {
+    animation-duration: 0.01ms !important;
+    transition-duration: 0.01ms !important;
+  }
+}

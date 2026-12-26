@@ -1,0 +1,26 @@
+# En-têtes servis par AWS Amplify Hosting.
+customHeaders:
+  - pattern: '**'
+    headers:
+      - key: 'X-Content-Type-Options'
+        value: 'nosniff'
+      - key: 'Strict-Transport-Security'
+        value: 'max-age=31536000'
+  # Noms de fichiers uniques à chaque construction : gardés un an.
+  - pattern: '/_next/static/**'
+    headers:
+      - key: 'Cache-Control'
+        value: 'public, max-age=31536000, immutable'
+  # Ces fichiers gardent leur nom quand ils changent : une journée, pas plus.
+  - pattern: '/film/**'
+    headers:
+      - key: 'Cache-Control'
+        value: 'public, max-age=86400'
+  - pattern: '/og/**'
+    headers:
+      - key: 'Cache-Control'
+        value: 'public, max-age=86400'
+  - pattern: '/work/*.*'
+    headers:
+      - key: 'Cache-Control'
+        value: 'public, max-age=86400'

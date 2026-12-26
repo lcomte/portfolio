@@ -1,0 +1,478 @@
+@import './parts.css';
+
+/* ---------- Le film ---------- */
+
+.film {
+  --controls: 68px;
+}
+
+.stage {
+  background: var(--ink);
+}
+
+/* Dernière image : le mur du film est carmin, la scène aussi, jusqu'aux bords de la grille. */
+.stage[data-ended] {
+  background: var(--signal);
+}
+
+/* Aussi large que la grille, mais jamais plus haut que l'écran : l'en-tête, le film entier
+   et ses commandes se voient d'un coup. L'encre reste à gauche, le film touche le bord droit. */
+.screen {
+  position: relative;
+  width: min(100%, (100svh - var(--header) - var(--controls)) * 16 / 9);
+  min-width: 320px;
+  aspect-ratio: 16 / 9;
+  margin-left: auto;
+  overflow: hidden;
+  container-type: inline-size;
+}
+
+.screen img,
+.screen video {
+  position: absolute;
+  inset: 0;
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+}
+
+.screen video {
+  visibility: hidden;
+}
+
+.screen video[data-other] {
+  object-fit: contain;
+  background: var(--ink);
+}
+
+.screen video[data-visible] {
+  visibility: visible;
+}
+
+/* Le vrai bouton, posé sur celui du film. */
+.last {
+  position: absolute;
+  left: var(--wide-left);
+  top: var(--wide-top);
+  width: var(--wide-width);
+  height: var(--wide-height);
+  display: grid;
+  place-content: center;
+  background: var(--white);
+  color: var(--signal);
+  font: var(--last, 3.1cqw) / 1 var(--title);
+  font-variation-settings:
+    'wdth' 112,
+    'wght' 820;
+  letter-spacing: -0.01em;
+  text-decoration: none;
+  white-space: nowrap;
+}
+
+:lang(fr) .last {
+  --last: 3.1cqw;
+}
+
+.last:focus-visible {
+  outline-color: var(--white);
+}
+
+@media (hover: hover) {
+  .last:hover {
+    box-shadow: 0 0 0 0.8cqw var(--white);
+  }
+}
+
+.controls {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: 0 26px;
+  min-height: var(--controls);
+}
+
+.controls button,
+.controls summary {
+  padding-block: 12px;
+  text-decoration: underline;
+  text-decoration-thickness: 1px;
+  text-underline-offset: 0.28em;
+  cursor: pointer;
+  white-space: nowrap;
+}
+
+@media (hover: hover) {
+  .controls :is(button, summary):hover {
+    text-decoration-thickness: 3px;
+  }
+}
+
+/* Largeur réservée au libellé le plus long : rien ne bouge quand un bouton change de nom. */
+.controls > button {
+  min-width: 6.8rem;
+  text-align: left;
+}
+
+.controls > button:first-child {
+  min-width: 8.6rem;
+}
+
+.controls .strong {
+  font-weight: 700;
+}
+
+.controls .progress {
+  flex: 1 1 200px;
+  display: flex;
+  align-items: center;
+  gap: 16px;
+  color: var(--slate);
+  font-variant-numeric: tabular-nums;
+}
+
+.progress svg {
+  flex: 1;
+  height: 20px;
+}
+
+.progress path {
+  fill: none;
+  stroke: var(--mark);
+  stroke-width: 2;
+}
+
+.progress .done {
+  stroke: var(--ink);
+  stroke-width: 4;
+}
+
+.controls details[open] {
+  flex-basis: 100%;
+}
+
+.controls summary {
+  list-style: none;
+}
+
+.controls summary::-webkit-details-marker {
+  display: none;
+}
+
+.controls details div {
+  columns: 2;
+  column-gap: var(--gap);
+  padding-block: 12px 32px;
+}
+
+.controls details p {
+  break-inside: avoid;
+  padding-bottom: 0.7em;
+}
+
+@media (scripting: none) {
+  .controls :is(button, .progress) {
+    display: none;
+  }
+}
+
+@media (max-width: 699px) {
+  .film {
+    --controls: 56px;
+    margin-top: 4px;
+  }
+
+  .screen {
+    width: 100%;
+    aspect-ratio: 4 / 5;
+  }
+
+  .last {
+    left: var(--tall-left);
+    top: var(--tall-top);
+    width: var(--tall-width);
+    height: var(--tall-height);
+    --last: 5.4cqw;
+  }
+
+  :lang(fr) .last {
+    --last: 5.9cqw;
+  }
+
+  .controls {
+    gap: 0 20px;
+  }
+
+  .controls .progress {
+    flex: 0 0 auto;
+    margin-left: auto;
+  }
+
+  .progress svg {
+    display: none;
+  }
+
+  .controls details {
+    flex-basis: 100%;
+  }
+
+  .controls details:not([open]) {
+    margin-top: -10px;
+  }
+
+  .controls details div {
+    columns: 1;
+  }
+}
+
+/* ---------- Présentation ---------- */
+
+.hero {
+  padding-top: clamp(32px, 5vw, 80px);
+}
+
+/* Trois lignes sur un ordinateur. */
+.hero h1 {
+  --size: clamp(2.05rem, 6.05vw, 6.3rem);
+  font-variation-settings:
+    'wdth' 110,
+    'wght' 820;
+  text-wrap: pretty;
+}
+
+:lang(fr) .hero h1 {
+  --size: clamp(1.9rem, 5.15vw, 5.4rem);
+}
+
+.hero .who {
+  margin-top: clamp(4px, 1.6vw, 24px);
+}
+
+.hero .facts {
+  align-self: center;
+  padding-block: clamp(26px, 3.4vw, 52px);
+}
+
+@media (max-width: 60em) {
+  .hero .facts {
+    padding-top: 0;
+  }
+}
+
+.first {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: 16px 28px;
+  margin-top: 32px;
+}
+
+.first .book {
+  min-height: 72px;
+  padding-inline: 28px;
+  font-size: clamp(1.2rem, 1.7vw, 1.6rem);
+}
+
+.address {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: baseline;
+  gap: 0 18px;
+}
+
+.first .address > * {
+  padding-block: 6px;
+}
+
+.first p {
+  color: var(--slate);
+}
+
+@media (max-width: 43.7em) {
+  .hero {
+    padding-top: 24px;
+  }
+
+  .first .book {
+    width: 100%;
+    min-height: 64px;
+  }
+}
+
+/* ---------- Les sections ---------- */
+
+.work,
+.also,
+.path,
+.tools {
+  padding-top: var(--section);
+}
+
+.under {
+  margin-top: 14px;
+  font-size: 1.1875rem;
+}
+
+.also {
+  padding-top: 0;
+}
+
+.also ul {
+  margin-top: 28px;
+}
+
+.also h3 {
+  font: 1.3rem/1.2 var(--title);
+  font-variation-settings:
+    'wdth' 108,
+    'wght' 760;
+}
+
+.also ul,
+.path .career {
+  border-bottom: 1px solid var(--mark);
+}
+
+.path .career {
+  margin-top: 28px;
+}
+
+.path .more {
+  margin-top: 16px;
+}
+
+/* ---------- Ce que je peux faire ---------- */
+
+.services {
+  margin-top: var(--section);
+  padding-block: clamp(64px, 8vw, 128px);
+  background: var(--ink);
+  color: var(--silence);
+}
+
+.offers {
+  display: grid;
+  grid-template-columns: 1fr 1fr;
+  gap: clamp(28px, 4vw, 60px) var(--gap);
+  margin-top: clamp(32px, 4vw, 64px);
+}
+
+.offers li {
+  padding-top: 20px;
+  border-top: 2px solid var(--mark);
+}
+
+.offers .title {
+  --size: clamp(1.4rem, 2.3vw, 2.1rem);
+  line-height: 1.1;
+}
+
+.offers p {
+  max-width: 50ch;
+  margin-block: 14px 6px;
+}
+
+.how {
+  margin-top: clamp(56px, 7vw, 100px);
+  font: 700 1.3rem/1.3 var(--text);
+}
+
+.steps {
+  display: grid;
+  grid-template-columns: repeat(4, 1fr);
+  gap: 24px var(--gap);
+  margin-block: 22px 44px;
+}
+
+.steps .title {
+  --size: 3.4rem;
+}
+
+.steps h4 {
+  margin-top: 10px;
+  font: 700 1.125rem/1.35 var(--text);
+}
+
+.steps p {
+  margin-top: 6px;
+  color: var(--mist);
+}
+
+.services .book {
+  min-height: 64px;
+  padding-inline: 28px;
+  font-size: 1.3rem;
+}
+
+.services .book:focus-visible {
+  outline-color: var(--silence);
+}
+
+@media (max-width: 60em) {
+  .steps {
+    grid-template-columns: 1fr 1fr;
+  }
+}
+
+@media (max-width: 43.7em) {
+  .offers {
+    grid-template-columns: minmax(0, 1fr);
+  }
+
+  .steps {
+    grid-template-columns: minmax(0, 1fr);
+  }
+
+  .steps li {
+    display: grid;
+    grid-template-columns: 3.2rem 1fr;
+  }
+
+  .steps .title {
+    --size: 2.4rem;
+    grid-row: span 2;
+  }
+
+  .steps h4 {
+    margin-top: 2px;
+  }
+
+  .services .book {
+    width: 100%;
+  }
+}
+
+/* ---------- Mes outils ---------- */
+
+.tools dl {
+  display: grid;
+  grid-template-columns: repeat(4, 1fr);
+  gap: 28px var(--gap);
+  margin-top: 32px;
+}
+
+.tools dl > div {
+  padding-top: 16px;
+  border-top: var(--rule);
+}
+
+.tools dt {
+  margin-bottom: 8px;
+}
+
+@media (max-width: 60em) {
+  .tools dl {
+    grid-template-columns: 1fr 1fr;
+  }
+}
+
+@media (max-width: 30em) {
+  .tools dl {
+    grid-template-columns: minmax(0, 1fr);
+    gap: 20px;
+  }
+}
+
+/* Le titre se coupe en lignes de longueur proche : jamais un mot seul à la fin. */
+.hero h1 {
+  text-wrap: balance;
+}

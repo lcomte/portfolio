@@ -1,0 +1,73 @@
+{
+  "fps": 60,
+  "frames": 2880,
+  "duration": 48,
+  "stopFrame": 2849,
+  "stopTime": 47.4917,
+  "wallColor": "#C70040",
+  "unit": "percent of width and height",
+  "versions": {
+    "en-16x9": {
+      "lang": "en",
+      "ratio": "16x9",
+      "files": [
+        "en-16x9.mp4",
+        "en-16x9.webm"
+      ],
+      "width": 1920,
+      "height": 1080,
+      "button": {
+        "left": 4.688,
+        "top": 66.667,
+        "width": 46.875,
+        "height": 15.741
+      }
+    },
+    "en-4x5": {
+      "lang": "en",
+      "ratio": "4x5",
+      "files": [
+        "en-4x5.mp4"
+      ],
+      "width": 864,
+      "height": 1080,
+      "button": {
+        "left": 5.556,
+        "top": 68.889,
+        "width": 88.889,
+        "height": 12.593
+      }
+    },
+    "fr-16x9": {
+      "lang": "fr",
+      "ratio": "16x9",
+      "files": [
+        "fr-16x9.mp4",
+        "fr-16x9.webm"
+      ],
+      "width": 1920,
+      "height": 1080,
+      "button": {
+        "left": 4.688,
+        "top": 66.667,
+        "width": 46.875,
+        "height": 15.741
+      }
+    },
+    "fr-4x5": {
+      "lang": "fr",
+      "ratio": "4x5",
+      "files": [
+        "fr-4x5.mp4"
+      ],
+      "width": 864,
+      "height": 1080,
+      "button": {
+        "left": 5.556,
+        "top": 68.889,
+        "width": 88.889,
+        "height": 12.593
+      }
+    }
+  }
+}

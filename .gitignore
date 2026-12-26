@@ -26,3 +26,7 @@ out
 *.sw?
 .bolt
 .env
+
+# Refaites à chaque construction
+public/film/*.avif
+*.tsbuildinfo

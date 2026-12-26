@@ -1,0 +1,21 @@
+{
+  "mots": {"courriel": "contact@lucascomte.com", "question": ["When is the launch,", "and who’s in charge?"], "etapes": ["Searched the meeting notes", "Opened “Launch plan”", "Checked the task board"], "reponse": ["14 May.", "Emma is in charge."], "source": "From “Launch plan”, page 2", "ecran": ["Today’s reports", "Main Street", "Station Road", "Town hall", "Ready", "Send all"], "fait": "Done"},
+  "plans": [
+    {"n": 1, "debut": 0, "fin": 149, "l": ["Hi, I’m", "Lucas."], "p": ["Hi, I’m", "Lucas."], "petite": "AI engineer."},
+    {"n": 2, "debut": 150, "fin": 344, "l": ["I started at CERN, on robots", "that go where people can’t."], "p": ["I started at CERN,", "on robots that go", "where people can’t."], "petite": "2021 to 2025, software engineer, robotics"},
+    {"n": 3, "debut": 345, "fin": 569, "l": ["Now I build AI that does the", "work nobody wants to do."], "p": ["Now I build AI", "that does the work", "nobody wants to do."]},
+    {"n": 4, "debut": 570, "fin": 749, "l": ["Nobody typed this report."], "p": ["Nobody typed", "this report."], "petite": "A site diary on WhatsApp. Allwayz, co-founder and CTO", "petiteP": ["A site diary on WhatsApp.", "Allwayz, co-founder and CTO"]},
+    {"n": 5, "debut": 750, "fin": 974, "l": ["Someone just talked."], "p": ["Someone", "just talked."], "petite": "A site diary on WhatsApp. Allwayz, co-founder and CTO", "petiteP": ["A site diary on WhatsApp.", "Allwayz, co-founder and CTO"], "suite": true},
+    {"n": 6, "debut": 975, "fin": 1154, "l": ["A tender? It reads every page."], "p": ["A tender? It", "reads every page."], "petite": "A tender assistant. Allwayz, co-founder and CTO", "petiteP": ["A tender assistant.", "Allwayz, co-founder and CTO"]},
+    {"n": 7, "debut": 1155, "fin": 1379, "l": ["Then drafts the answer from your past bids."], "p": ["Then drafts the answer", "from your past bids."], "petite": "A tender assistant. Allwayz, co-founder and CTO", "petiteP": ["A tender assistant.", "Allwayz, co-founder and CTO"], "suite": true},
+    {"n": 8, "debut": 1380, "fin": 1589, "l": ["A month of posts, planned in one place."], "p": ["A month of posts,", "planned in one place."], "petite": "Joube.ai, 2025 to 2026"},
+    {"n": 9, "debut": 1590, "fin": 1784, "l": ["I co-founded it and wrote the code."], "p": ["I co-founded it", "and wrote the code."], "petite": "Joube.ai, 2025 to 2026", "suite": true},
+    {"n": 10, "debut": 1785, "fin": 1934, "l": ["Ask a question."], "p": ["Ask", "a question."], "petite": "A company assistant, for a UK studio"},
+    {"n": 11, "debut": 1935, "fin": 2189, "l": ["It answers from your own files."], "p": ["It answers from", "your own files."], "petite": "A company assistant, for a UK studio", "suite": true},
+    {"n": 12, "debut": 2190, "fin": 2249, "l": ["I design it."], "p": ["I design it."]},
+    {"n": 13, "debut": 2250, "fin": 2309, "l": ["I build it."], "p": ["I build it."]},
+    {"n": 14, "debut": 2310, "fin": 2369, "l": ["I put it online."], "p": ["I put it online."]},
+    {"n": 15, "debut": 2370, "fin": 2519, "l": ["What wastes", "your team’s time?"], "p": ["What wastes", "your team’s", "time?"]},
+    {"n": 16, "debut": 2520, "fin": 2879, "l": ["Let’s talk."], "p": ["Let’s talk."], "petite": "Book a 30-minute call"}
+  ]
+}

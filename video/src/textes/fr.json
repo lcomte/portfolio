@@ -1,0 +1,21 @@
+{
+  "mots": {"courriel": "contact@lucascomte.com", "question": ["Le lancement, c’est quand,", "et qui s’en occupe ?"], "etapes": ["A cherché dans les comptes rendus", "A ouvert « Plan de lancement »", "A regardé les tâches"], "reponse": ["Le 14 mai. C’est", "Emma qui s’en occupe."], "source": "Source : « Plan de lancement », page 2", "ecran": ["Rapports du jour", "Rue Haute", "Avenue de la Gare", "Mairie", "Prêt", "Tout envoyer"], "fait": "Fait"},
+  "plans": [
+    {"n": 1, "debut": 0, "fin": 149, "l": ["Moi, c’est", "Lucas."], "p": ["Moi, c’est", "Lucas."], "petite": "Ingénieur IA."},
+    {"n": 2, "debut": 150, "fin": 344, "l": ["J’ai commencé au CERN, sur des robots", "qui vont là où personne ne peut aller."], "p": ["J’ai commencé au CERN,", "sur des robots qui vont là", "où personne ne peut aller."], "petite": "2021 à 2025, ingénieur logiciel, robotique"},
+    {"n": 3, "debut": 345, "fin": 569, "l": ["Aujourd’hui, je construis des IA qui font", "le travail que personne ne veut faire."], "p": ["Aujourd’hui, je construis", "des IA qui font le travail", "que personne ne veut faire."]},
+    {"n": 4, "debut": 570, "fin": 749, "l": ["Personne n’a tapé ce rapport."], "p": ["Personne n’a tapé", "ce rapport."], "petite": "Un journal de chantier sur WhatsApp. Allwayz, cofondateur et CTO", "petiteP": ["Un journal de chantier sur WhatsApp.", "Allwayz, cofondateur et CTO"]},
+    {"n": 5, "debut": 750, "fin": 974, "l": ["Quelqu’un a juste parlé."], "p": ["Quelqu’un", "a juste parlé."], "petite": "Un journal de chantier sur WhatsApp. Allwayz, cofondateur et CTO", "petiteP": ["Un journal de chantier sur WhatsApp.", "Allwayz, cofondateur et CTO"], "suite": true},
+    {"n": 6, "debut": 975, "fin": 1154, "l": ["Un appel d’offres ? L’outil lit chaque page."], "p": ["Un appel d’offres ?", "L’outil lit chaque page."], "petite": "Un assistant pour les appels d’offres. Allwayz, cofondateur et CTO", "petiteP": ["Un assistant pour les appels d’offres.", "Allwayz, cofondateur et CTO"]},
+    {"n": 7, "debut": 1155, "fin": 1379, "l": ["Puis il rédige à partir de vos anciens dossiers."], "p": ["Puis il rédige à partir", "de vos anciens dossiers."], "petite": "Un assistant pour les appels d’offres. Allwayz, cofondateur et CTO", "petiteP": ["Un assistant pour les appels d’offres.", "Allwayz, cofondateur et CTO"], "suite": true},
+    {"n": 8, "debut": 1380, "fin": 1589, "l": ["Un mois de contenu, prévu au même endroit."], "p": ["Un mois de contenu,", "prévu au même endroit."], "petite": "Joube.ai, 2025 à 2026"},
+    {"n": 9, "debut": 1590, "fin": 1784, "l": ["Je l’ai cofondé et j’ai écrit le code."], "p": ["Je l’ai cofondé et", "j’ai écrit le code."], "petite": "Joube.ai, 2025 à 2026", "suite": true},
+    {"n": 10, "debut": 1785, "fin": 1934, "l": ["Posez une question."], "p": ["Posez", "une question."], "petite": "Un assistant d’entreprise, pour un studio britannique"},
+    {"n": 11, "debut": 1935, "fin": 2189, "l": ["Il répond avec vos propres documents."], "p": ["Il répond avec", "vos propres documents."], "petite": "Un assistant d’entreprise, pour un studio britannique", "suite": true},
+    {"n": 12, "debut": 2190, "fin": 2249, "l": ["Je le conçois."], "p": ["Je le conçois."]},
+    {"n": 13, "debut": 2250, "fin": 2309, "l": ["Je le construis."], "p": ["Je le construis."]},
+    {"n": 14, "debut": 2310, "fin": 2369, "l": ["Je le mets en ligne."], "p": ["Je le mets en ligne."]},
+    {"n": 15, "debut": 2370, "fin": 2519, "l": ["Qu’est-ce qui fait perdre", "du temps à votre équipe ?"], "p": ["Qu’est-ce qui", "fait perdre", "du temps à", "votre équipe ?"]},
+    {"n": 16, "debut": 2520, "fin": 2879, "l": ["Parlons-en."], "p": ["Parlons-en."], "petite": "Réserver 30 minutes"}
+  ]
+}
