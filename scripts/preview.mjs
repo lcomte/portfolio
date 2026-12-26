@@ -21,7 +21,7 @@ http
   .createServer(async (request, response) => {
     const { pathname } = new URL(request.url ?? '/', 'http://local')
     let file = path.join(root, decodeURIComponent(pathname))
-    if (!file.startsWith(root)) return response.writeHead(403).end()
+    if (file !== root && !file.startsWith(root + path.sep)) return response.writeHead(403).end()
     let status = 200
     let length = await size(file)
     if (length === -1) {
@@ -45,4 +45,4 @@ http
     response.writeHead(status, { ...headers, 'content-length': length })
     send(response, file)
   })
-  .listen(port, () => console.log(`http://localhost:${port}`))
+  .listen(port, '127.0.0.1', () => console.log(`http://localhost:${port}`))
